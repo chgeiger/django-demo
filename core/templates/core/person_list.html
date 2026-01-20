@@ -1,0 +1,11 @@
+<h1>Personen</h1>
+
+<ul>
+  {% for person in persons %}
+    <li>{{ person.name }}</li>
+  {% empty %}
+    <li>Keine Personen vorhanden</li>
+  {% endfor %}
+</ul>
+
+<a href="/persons/new/">Neue Person anlegen</a>
