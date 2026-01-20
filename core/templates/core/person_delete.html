@@ -1,3 +1,6 @@
+{% extends "base.html" %}
+
+{% block content %}
 <h1>Person löschen</h1>
 
 <p>
@@ -9,4 +12,5 @@
   <button type="submit">Ja, löschen</button>
 </form>
 
-<a href="/persons/">Abbrechen</a>
+<a href="{% url 'person_list' %}">Abbrechen</a>
+{% endblock %}

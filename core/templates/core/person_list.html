@@ -1,15 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
 <h1>Personen</h1>
 
 <ul>
   {% for person in persons %}
     <li>
       {{ person.name }}
-      <a href="/persons/{{ person.id }}/edit/">bearbeiten</a>
-      <a href="/persons/{{ person.id }}/delete/">löschen</a>
+      <a href="{% url 'person_edit' person.id %}">bearbeiten</a>
+      <a href="{% url 'person_delete' person.id %}">löschen</a>
     </li>
   {% empty %}
     <li>Keine Personen vorhanden</li>
   {% endfor %}
 </ul>
 
-<a href="/persons/new/">Neue Person anlegen</a>
+<a href="{% url 'person_create' %}">Neue Person anlegen</a>
+{% endblock %}

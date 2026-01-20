@@ -23,7 +23,7 @@ def person_create(request):
             error = "Name darf nicht leer sein"
         else:
             Person.objects.create(name=name)
-            return redirect("/persons/")
+            return redirect("person_list")
 
     return render(request, "core/person_form.html", {
         "error": error
@@ -41,7 +41,7 @@ def person_edit(request, person_id):
         else:
             person.name = name
             person.save()
-            return redirect("/persons/")
+            return redirect("person_list")
 
     return render(request, "core/person_form.html", {
         "person": person,
@@ -53,7 +53,7 @@ def person_delete(request, person_id):
 
     if request.method == "POST":
         person.delete()
-        return redirect("/persons/")
+        return redirect("person_list")
 
     return render(request, "core/person_delete.html", {
         "person": person
