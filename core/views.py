@@ -47,3 +47,14 @@ def person_edit(request, person_id):
         "person": person,
         "error": error
     })
+
+def person_delete(request, person_id):
+    person = get_object_or_404(Person, id=person_id)
+
+    if request.method == "POST":
+        person.delete()
+        return redirect("/persons/")
+
+    return render(request, "core/person_delete.html", {
+        "person": person
+    })

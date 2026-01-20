@@ -5,6 +5,7 @@
     <li>
       {{ person.name }}
       <a href="/persons/{{ person.id }}/edit/">bearbeiten</a>
+      <a href="/persons/{{ person.id }}/delete/">löschen</a>
     </li>
   {% empty %}
     <li>Keine Personen vorhanden</li>
