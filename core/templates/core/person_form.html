@@ -1,4 +1,6 @@
-<h1>Neue Person</h1>
+<h1>
+  {% if person %}Person bearbeiten{% else %}Neue Person{% endif %}
+</h1>
 
 {% if error %}
   <p style="color:red">{{ error }}</p>
@@ -6,7 +8,12 @@
 
 <form method="post">
   {% csrf_token %}
-  <input type="text" name="name" placeholder="Name">
+  <input
+    type="text"
+    name="name"
+    placeholder="Name"
+    value="{{ person.name|default:'' }}"
+  >
   <button type="submit">Speichern</button>
 </form>
 

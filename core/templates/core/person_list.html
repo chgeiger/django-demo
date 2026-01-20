@@ -2,7 +2,10 @@
 
 <ul>
   {% for person in persons %}
-    <li>{{ person.name }}</li>
+    <li>
+      {{ person.name }}
+      <a href="/persons/{{ person.id }}/edit/">bearbeiten</a>
+    </li>
   {% empty %}
     <li>Keine Personen vorhanden</li>
   {% endfor %}

@@ -1,4 +1,5 @@
-from django.shortcuts import render, redirect
+from django.http import HttpResponse
+from django.shortcuts import render, redirect, get_object_or_404
 from .models import Person
 
 
@@ -25,5 +26,24 @@ def person_create(request):
             return redirect("/persons/")
 
     return render(request, "core/person_form.html", {
+        "error": error
+    })
+
+def person_edit(request, person_id):
+    person = get_object_or_404(Person, id=person_id)
+    error = None
+
+    if request.method == "POST":
+        name = request.POST.get("name", "").strip()
+
+        if not name:
+            error = "Name darf nicht leer sein"
+        else:
+            person.name = name
+            person.save()
+            return redirect("/persons/")
+
+    return render(request, "core/person_form.html", {
+        "person": person,
         "error": error
     })
