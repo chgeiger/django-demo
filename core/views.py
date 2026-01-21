@@ -2,6 +2,8 @@ from django.http import HttpResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Person
 
+from .forms import PersonForm
+
 
 
 def hello(request):
@@ -14,38 +16,31 @@ def person_list(request):
     })
 
 def person_create(request):
-    error = None
-    
     if request.method == "POST":
-        name = request.POST.get("name").strip()
-        
-        if not name:
-            error = "Name darf nicht leer sein"
-        else:
-            Person.objects.create(name=name)
+        form = PersonForm(request.POST)
+        if form.is_valid():
+            form.save()
             return redirect("person_list")
+    else:
+        form = PersonForm()
 
     return render(request, "core/person_form.html", {
-        "error": error
+        "form": form
     })
 
 def person_edit(request, person_id):
     person = get_object_or_404(Person, id=person_id)
-    error = None
 
     if request.method == "POST":
-        name = request.POST.get("name", "").strip()
-
-        if not name:
-            error = "Name darf nicht leer sein"
-        else:
-            person.name = name
-            person.save()
+        form = PersonForm(request.POST, instance=person)
+        if form.is_valid():
+            form.save()
             return redirect("person_list")
+    else:
+        form = PersonForm(instance=person)
 
     return render(request, "core/person_form.html", {
-        "person": person,
-        "error": error
+        "form": form
     })
 
 def person_delete(request, person_id):
