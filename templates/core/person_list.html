@@ -1,17 +1,35 @@
 {% extends "base.html" %}
 
 {% block content %}
+
 <h1>Personen</h1>
+<form method="get">
+  <label for="role">Rolle filtern:</label>
+  <select name="role" id="role">
+    <option value="">Alle</option>
+    {% for role in roles %}
+      <option value="{{ role.id }}"
+        {% if role.id|stringformat:"s" == selected_role %}selected{% endif %}
+      >
+        {{ role.name }}
+      </option>
+    {% endfor %}
+  </select>
+  <button type="submit">Filtern</button>
+</form>
+
+<hr>
 
 <ul>
   {% for person in persons %}
     <li>
-      {{ person.name }}
-      <a href="{% url 'person_edit' person.id %}">bearbeiten</a>
-      <a href="{% url 'person_delete' person.id %}">löschen</a>
+      <a href="{% url 'person_detail' person.id %}">
+        {{ person.name }}
+      </a>
+      {% if person.role %}
+    ({{ person.role }})
+  {% endif %}
     </li>
-  {% empty %}
-    <li>Keine Personen vorhanden</li>
   {% endfor %}
 </ul>
 
